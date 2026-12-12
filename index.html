@@ -107,9 +107,10 @@ footer{padding:40px 0 20px;color:var(--mute);font-size:14.5px;border-top:1px sol
 
 <header class="hero">
 <div class="wrap">
-  <div class="eyebrow">MUSE INCIDENT FILE · 截至 2026 年 12 月 13 日</div>
+  <div class="eyebrow" id="eyebrow">MUSE INCIDENT FILE</div>
   <h1>當代理人替你按下確定</h1>
   <p class="sub">Meta 的個人 AI 代理 Muse，上線三個月的災情檔案</p>
+  <p class="src" id="updated" style="margin:0 0 14px"></p>
   <div class="warn" id="nosupport">這個瀏覽器不支援語音朗讀，請改用 Chrome、Edge 或 Safari。</div>
   <button class="btn primary" id="playAll">▶ 從頭朗讀整份報告</button>
   <button class="btn" id="playSum">只聽摘要</button>
@@ -157,6 +158,11 @@ footer{padding:40px 0 20px;color:var(--mute);font-size:14.5px;border-top:1px sol
 
 <script>
 /* ============ 內容資料 ============ */
+const LAST_UPDATED = '2026-12-13 06:30';
+const UPDATES = [
+  ['2026-12-13 06:30','大量爬蟲更新：新增「詐騙與冒名」「各地上線」兩章，補台灣與資安新案例，加入「Meta AI 被問到 Muse 災情時無法回答」，更正 NebuSec 與日本上線兩處舊說法。'],
+  ['2026-12-13 06:07','首次上線：整理美國、台灣的 Muse 隱私、資安與監管災情。']
+];
 const BADGE = {
   confirmed:{cls:'b-confirmed',label:'多方報導確認'},
   reported:{cls:'b-reported',label:'媒體轉述內部或當事人說法'},
@@ -454,6 +460,8 @@ const SOURCES = [
 ];
 
 /* ============ 渲染 ============ */
+document.getElementById('eyebrow').textContent = 'MUSE INCIDENT FILE · 最後更新 ' + LAST_UPDATED;
+document.getElementById('updated').textContent = '最後更新：' + LAST_UPDATED + '（台灣時間）。爬蟲紀錄持續更新中，最新內容以本頁為準。';
 const $ = s => document.querySelector(s);
 const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 
@@ -475,7 +483,7 @@ function speakable(t){
     .map(([k,v])=>`<span><i class="badge ${v.cls}">${v.label}</i></span>`).join('');
 
   // nav
-  const navItems = [['summary','摘要'],['timeline','時間軸'],...SECTIONS.map(s=>[s.id,s.title]),['sources','來源']];
+  const navItems = [['summary','摘要'],['timeline','時間軸'],...SECTIONS.map(s=>[s.id,s.title]),['updates','更新'],['sources','來源']];
   $('#nav').innerHTML = navItems.map(([id,t])=>`<a href="#${id}">${t}</a>`).join('');
 
   let html = '';
@@ -508,9 +516,15 @@ function speakable(t){
       }).join('')}
     </section>`;
   });
+  // update log
+  html += `<section id="updates" data-title="更新紀錄">
+    <div class="sec-head"><h2><span class="num">${String(SECTIONS.length+2).padStart(2,'0')}</span>更新紀錄</h2></div>
+    <p class="intro">爬蟲紀錄會持續更新，最新一次在最上面。更新紀錄不會被朗讀。</p>
+    <ul class="src">${UPDATES.map(([d,t])=>`<li><b>${esc(d)}</b>　${esc(t)}</li>`).join('')}</ul>
+  </section>`;
   // sources
   html += `<section id="sources" data-title="資料來源">
-    <div class="sec-head"><h2><span class="num">${String(SECTIONS.length+2).padStart(2,'0')}</span>資料來源</h2></div>
+    <div class="sec-head"><h2><span class="num">${String(SECTIONS.length+3).padStart(2,'0')}</span>資料來源</h2></div>
     <p class="intro">來源清單不會被朗讀。</p>
     <ol class="src">${SOURCES.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ol>
   </section>`;
