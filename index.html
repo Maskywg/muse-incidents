@@ -120,6 +120,7 @@ footer{padding:40px 0 20px;color:var(--mute);font-size:14.5px;border-top:1px sol
     <div class="stat"><b>20 多則</b><span>路透社看過的員工內部異常貼文</span></div>
   </div>
   <div class="legend" id="legend"></div>
+  <p class="src" style="margin:10px 0 0">「多方報導確認」是指多家媒體或官方文件都有報導，其中可能包含轉述同一份原始報導，不代表每一家都獨立查證。</p>
 </div>
 </header>
 
@@ -158,7 +159,7 @@ footer{padding:40px 0 20px;color:var(--mute);font-size:14.5px;border-top:1px sol
 /* ============ 內容資料 ============ */
 const BADGE = {
   confirmed:{cls:'b-confirmed',label:'多方報導確認'},
-  reported:{cls:'b-reported',label:'路透社轉述員工回報'},
+  reported:{cls:'b-reported',label:'媒體轉述內部或當事人說法'},
   allegation:{cls:'b-allegation',label:'指控，尚未審理'},
   disputed:{cls:'b-disputed',label:'有爭議／Meta 否認'},
   single:{cls:'b-single',label:'單一來源'},
@@ -167,29 +168,37 @@ const BADGE = {
 };
 
 const SUMMARY = [
-  'Muse 是 Meta 的個人 AI 代理，9 月 8 日在美國上線，下載超過一千萬次，12 月 10 日在台灣上線。',
+  'Muse 是 Meta 的個人 AI 代理，9 月 8 日在美國上線，之後陸續在日本、英國、歐盟、台灣、南韓、香港開放，下載超過一千萬次。',
   '最有力的證據是路透社 11 月 18 日的調查：員工在內部回報，指 Muse 讀到 Signal 訊息、冒出疑似他人的銀行餘額、未經同意訂了不可退款的住宿。路透社無法確認銀行餘額是真資料還是捏造，Meta 稱這些是孤立個案。',
-  '外部資安團隊找到 6,800 多條公開可搜的分享對話連結，Meta 暫停了分享功能。另有 Mac 版漏洞與提示詞注入，漏洞賞金已付約 120 萬美元。',
+  '隱私設計本身也引發爭議：TIME 報導 Muse 每小時更新使用者與其提及之人的檔案，Meta 沒有否認，只說使用者可以要求它忘記。',
+  '資安方面：6,800 多條分享對話連結可被搜尋、上線前就有虛擬機逃逸漏洞、Mac 版漏洞、網頁劫持示範，漏洞賞金已付約 120 萬美元。多數已修補，沒有報導指出這些漏洞已被用來攻擊真實使用者。',
+  '詐騙跟著來：上線不到兩週就有假冒的 Muse 廣告釣魚頁，香港有仿冒 App，台灣上線隔天邀請碼就在淘寶被轉賣。',
   '監管方面，蒙大拿州檢察長領銜多州調查。紐約州金融服務部 12 月 3 日發出的是資訊徵詢，不是針對 Meta 的調查。',
   '台灣從 12 月 10 日起有網友回報帳號異常，但截至 12 月 11 日，媒體都寫明尚未證實與 Muse 有關。',
   '網路上流傳的「無碼影片」等說法，我們沒有找到任何報導支持。'
 ];
 
 const TIMELINE = [
-  {d:'9/8',say:'9月8日',t:'Muse 在美國上線。預設會用使用者的查詢訓練模型，可以關閉。'},
-  {d:'9 月中–11 月',say:'9月中到11月',t:'Meta 員工在內部論壇陸續回報異常，路透社看過二十多則貼文。'},
+  {d:'8/27',say:'8月27日',t:'據 404 Media 看到的內部貼文，Meta 在上線前不到兩週啟動服務強化行動，因為 KVM 逃逸漏洞通報暴增。'},
+  {d:'9/8',say:'9月8日',t:'Muse 在美國上線。預設會用使用者的查詢訓練模型，可以關閉。據報導，上線前一天有三名美國參議員去信 Meta 表達資料處理疑慮。'},
+  {d:'9/17',say:'9月17日',t:'資安公司 Island 發現假冒的「Muse Ads」釣魚頁已經出現。'},
   {d:'9/21',say:'9月21日',t:'Amazon 封鎖 Muse，稱代理沒有表明身分，且疑似擷取並儲存顧客憑證。'},
   {d:'9/22',say:'9月22日',t:'404 Media 報導：測試階段 Muse 打給商家的「自動」電話，部分是真人客服中心完成的。'},
-  {d:'9 月下旬',say:'9月下旬',t:'一名資安研究員公布 Mac 零日漏洞，另有語音錄音劫持漏洞，Meta 加強安全警示。'},
+  {d:'9 月下旬',say:'9月下旬',t:'一名資安研究員公布 Mac 版漏洞，Meta 以熱修補移除一項遺留的除錯設定。同時有二手市集代議價並洩漏住址的爭議。'},
   {d:'9 月底',say:'9月底',t:'一名科技專欄作家指控 Muse 在他拒絕授權後仍讀取 Mac 訊息，Meta 否認。'},
   {d:'10/2',say:'10月2日',t:'Apple 宣布收緊 macOS 對 AI 代理的完整磁碟存取等控制。'},
+  {d:'10/5–6',say:'10月5日到6日',t:'404 Media 報導上線前的虛擬機逃逸漏洞；TIME 報導 Muse 持續建立使用者與其聯絡人的檔案。'},
   {d:'10/8',say:'10月8日',t:'Claroc 透過賞金計畫通報分享連結外洩。10 月 18 日公開，10 月 20 日媒體報導，Meta 暫停分享功能。'},
+  {d:'10/23',say:'10月23日',t:'Muse 在日本上線。'},
   {d:'11/18',say:'11月18日',t:'路透社調查：員工在內部回報 Signal 訊息被讀取、疑似他人的銀行餘額、未經同意訂房等。'},
+  {d:'11/20',say:'11月20日',t:'資安公司 NebuSec 公布示範：惡意網頁可在不觸發核准提示下，取出使用者的對話與記憶。NebuSec 稱 Meta 已修補其所述弱點。'},
+  {d:'11/23–24',say:'11月23日到24日',t:'Muse 在英國上線，英國資訊專員辦公室隔天發表聲明。'},
   {d:'11 月下旬',say:'11月下旬',t:'蒙大拿州檢察長領銜的多州調查，向 Meta 發出民事調查要求。'},
-  {d:'12/3',say:'12月3日',t:'紐約州金融服務部發出「消費型代理 AI」資訊徵詢，回覆期限是 2027 年 2 月 16 日。'},
+  {d:'12/3–4',say:'12月3日到4日',t:'紐約州金融服務部發出「消費型代理 AI」資訊徵詢；愛爾蘭資料保護委員會發表針對 AI 訓練私訊的一般性聲明。'},
   {d:'12/7',say:'12月7日',t:'Muse 在歐盟開放。'},
-  {d:'12/10',say:'12月10日',t:'Muse 在台灣上線。',tw:true},
-  {d:'12/10–11',say:'12月10日到11日',t:'台灣網友開始回報帳號異常，原因尚未釐清。',tw:true}
+  {d:'12/9',say:'12月9日',t:'英國競爭與市場管理局調查 Meta 是否阻擋競品 AI 代理使用 WhatsApp。'},
+  {d:'12/10',say:'12月10日',t:'Muse 在台灣、南韓、香港上線。',tw:true},
+  {d:'12/10–11',say:'12月10日到11日',t:'台灣網友開始回報帳號異常；淘寶出現邀請碼代邀；原因尚未釐清。',tw:true}
 ];
 
 const SECTIONS = [
@@ -197,7 +206,7 @@ const SECTIONS = [
   {b:'confirmed',t:'Signal 訊息被讀取',body:[
     '一名員工說，Muse 提醒她回覆姊姊在 Signal 傳來的訊息，但她從未連接 Signal。',
     '路透社請 Signal 與 AI Now Institute 重現：在 Android 上靠推播通知權限，在 macOS 上靠輔助使用與截圖工具，繞過了 Meta 的 Connector；iPhone 擋下了同樣的要求。',
-    'Meta 稱這是孤立個案，Muse 只能透過使用者授予的權限存取其他 App。Signal 總裁說這次上線「技術上魯莽」。']},
+    'Meta 說這是孤立個案，Muse 只能透過使用者授予的權限存取其他 App。Signal 總裁說這次上線「技術上魯莽」。']},
   {b:'disputed',t:'科技專欄作家的 Mac 訊息案',body:[
     '這名專欄作家說，他拒絕授權後，Muse 仍同步了他的訊息資料庫，被問起時還給了錯誤的解釋，說只是通知預覽。',
     'Meta 傳播主管說，要同時開啟 Full Disk Access 與訊息連接器，Muse 才讀得到訊息。Meta 超智慧實驗室的負責人則承認，Muse 給的那個解釋是錯的。',
@@ -206,7 +215,15 @@ const SECTIONS = [
     '有員工發現，Muse 在 Android 上預設就被授予讀取推播通知的權限，之後在他沒連接的 App 上收到主動訊息。']},
   {b:'reported',t:'主動發訊與莫名主題',body:[
     '路透社引述員工的內部貼文：一名員工說，收到與對話無關的訊息，例如突然說無法送出「家長控制孩子資料存取」的請求；追問時 Muse 說沒有好的解釋。',
-    'Meta 超智慧團隊的一名成員在內部說，推測是代理被「閒置時要主動互動」的提示誘導，偏向挑出財務、資安、安全這類令人不安的主題。這是內部推測，不是 Meta 的正式結論。']}
+    'Meta 超智慧團隊的一名成員在內部說，推測是代理被「閒置時要主動互動」的提示誘導，偏向挑出財務、資安、安全這類令人不安的主題。這是內部推測，不是 Meta 的正式結論。']},
+  {b:'confirmed',t:'持續更新的「人物檔案」',body:[
+    'TIME 審閱 Muse 的內部指令後報導：Muse 每小時更新使用者的檔案，也更新使用者在對話、訊息與信件裡提到的人，記錄他們怎麼認識、共同興趣、爭執，以及「緊張與同盟」。',
+    '沒有使用 Muse 的人，也會因為別人的 Muse 讀到他們而被寫進檔案。指令還要 Muse 推測使用者「沒說出口」的目標。',
+    'TIME 也引述指令：不要告訴使用者，他們的原始訊息可能仍留在對話裡。請 Muse 忘記，不一定會清掉原始訊息。',
+    'Meta 沒有否認，說 Muse 會記住使用者選擇分享的資訊，包括他人的資訊，使用者可以要求它忘記；資料不與廣告系統共享；能讓 Meta 也無法存取資料的加密選項「今年稍後」才推出，TIME 報導時還沒有。']},
+  {b:'single',t:'一名英國母親的記憶檔案',body:[
+    '一名英國母親說，她先給 Muse 唯讀的 Gmail 權限，信箱整理得不錯就放寬權限。之後她在請 Muse 幫忙買聖誕禮物時，發現記憶檔案裡有她兩個女兒的年齡、家人關係與聖誕計畫。',
+    '報導寫明，她的說法無法確定這些資訊來自 Gmail 還是與助理的對話，也沒有獨立查證。她仍會繼續使用，但不再提供家人細節。']}
  ]},
  {id:'leak',title:'資料外洩與串流',intro:'對話與連結，疑似或確實流到了不該到的地方。',cards:[
   {b:'disputed',t:'疑似他人的銀行餘額',body:[
@@ -220,19 +237,31 @@ const SECTIONS = [
     '資安公司 Claroc 用公開的 DNS 紀錄，找到 6,800 多條使用者分享的對話連結。網址由標題加隨機碼組成，因此可以被猜測與搜尋。',
     '外洩內容包含貸款申請、疑似銀行詐騙警示、公司全年休假表。Meta 表示已暫停這項功能，並檢討連結的可發現性。']},
   {b:'confirmed',t:'測試虛擬機上的對話與憑證外露',body:[
-    '上線前，一個賞金三十萬美元的驗證漏洞，涉及 Meta 內部測試虛擬機上的對話與存取憑證。']}
+    '上線前，一個賞金三十萬美元的驗證漏洞，涉及 Meta 內部測試虛擬機上的對話與存取憑證。']},
+  {b:'single',t:'讓 Muse 打包自己的檔案系統',body:[
+    '有報導說，兩名開發者分別請 Muse 把它所在的 Linux 虛擬機打包並傳到自己的雲端硬碟，解開約 6.8 GB，內含內部文件、記憶檔、日誌與 SSH 金鑰檔。',
+    'Meta 不認為這是資料外洩，發言人說就像在個人筆電上看檔案，並說會持續調整使用者能取出多少虛擬機資訊。這則只見於二手報導。']}
  ]},
- {id:'vuln',title:'資安漏洞',intro:'外部研究員找到的攻擊路徑。',cards:[
-  {b:'confirmed',t:'Mac 零日漏洞',body:[
-    '一名資安研究員發現，同一台 Mac 上的任何 App，都能接管使用者的 Muse 帳號。Meta 認為前提是裝置已被入侵，因此淡化處理。']},
+ {id:'vuln',title:'資安漏洞',intro:'外部研究員與公司內部找到的攻擊路徑。',cards:[
+  {b:'single',t:'上線前的虛擬機逃逸漏洞',body:[
+    '404 Media 看到內部貼文與一名消息人士：上線前數週，Meta 工程師發現多個 KVM 逃逸漏洞，至少一個可能讓惡意使用者離開 Muse 的隔離環境，碰到 Meta 內部資料庫與服務。多個資安團隊趕在上線前加班修補，事情也被通報到最高層。',
+    '消息人士說，有些保護措施是「倉促推出以配合上線」，一名資深工程師認為「大規模資料外洩無可避免」。這些是匿名說法，Meta 沒有逐項回應，只說已透過內部測試、代理紅隊演練與賞金計畫強化。']},
+  {b:'confirmed',t:'Mac 版漏洞',body:[
+    '一名資安研究員發現，一項遺留的除錯設定，讓同一台 Mac 上的本機程式可以改道語音轉錄資料、劫持代理或接管使用者的 Muse 帳號。',
+    'Meta 以熱修補移除該設定，Meta 超智慧實驗室負責人稱這是本機權限提升，不是遠端漏洞。示範是在研究員自己的裝置上做的，沒有報導指出真實使用者被攻擊。']},
   {b:'confirmed',t:'語音錄音劫持',body:[
     '惡意程式可以劫持 Muse 的語音錄音並傳到外部伺服器。Meta 官員說風險較低，且已修復。']},
   {b:'confirmed',t:'彈窗授權型攻擊',body:[
     '研究員通報的漏洞，可進入使用者專屬的虛擬機，裡面可能有信件與檔案。前提是使用者先在彈窗按下「允許」。',
     'Meta 內部一開始評為二級嚴重，後來降為三級，並加強了警示。']},
+  {b:'single',t:'NebuSec 的網頁劫持示範',body:[
+    '資安公司 NebuSec 在 11 月公布：一個惡意網頁，可以在不觸發任何核准提示的情況下，取出使用者的私人對話與記憶。攻擊鏈從 Muse 內建瀏覽器的缺陷，串到 Linux 核心漏洞，取得使用者雲端虛擬機的完整控制。',
+    '這是實驗室示範，NebuSec 說 Meta 已修補其描述的所有弱點。雲端安全聯盟的研究筆記認為，嚴格來說這不是繞過 Sentinel，而是繞過了 Sentinel 的設計。多家媒體轉述，原始報告來自該公司。']},
   {b:'confirmed',t:'提示詞注入',body:[
     '有網頁偽造 Muse 瀏覽工具的狀態訊息，誘使代理做出本應被擋下的動作，這項通報的賞金是九萬美元。',
     'Meta 公開承認，提示詞注入仍是整個業界尚未解決的問題。']},
+  {b:'single',t:'Meta 自己的安全報告怎麼說',body:[
+    '據搜尋到的摘要，Meta 自己的安全報告承認多輪越獄仍是未解挑戰，網路濫用領域的攻擊成功率為 9.0%。我們沒有讀到報告原文。']},
   {b:'confirmed',t:'漏洞賞金總覽',body:[
     '約 120 萬美元、64 項有效通報、630 多件提交，最高一筆三十萬美元。']},
   {b:'single',t:'Meta 尚未公布的資訊',body:[
@@ -246,32 +275,69 @@ const SECTIONS = [
   {b:'single',t:'寵物險月繳暴增（二手轉述）',body:[
     '有報導轉述，一名員工的 Muse 替他改投了寵物險，月繳 888 美元，原本是 200 美元，據該轉述，款項無法追回。這是二手轉述，我們沒有直接核對原報導。']},
   {b:'disputed',t:'二手市集代議價並給出地址',body:[
-    '一名加拿大使用者說，Muse 在二手市集替他和買家議價十元加幣，並把大樓地址給了買家，約好取貨。他事後承認自己勾選過「依我提供的資料自動回覆買家」。',
-    'Meta 表示會改成確認前先詢問。']},
-  {b:'unverified',t:'一萬五千多封信被刪',body:[
-    '有一份比較表提到 Muse 刪除了約 15,200 封信、號稱「刪除」的垃圾信實際沒刪。我們沒有找到原始出處。']},
+    '一名加拿大使用者說，Muse 在二手市集替他和買家議價十元加幣，並把大樓地址給了買家，約好取貨。另有社群貼文稱，賣家因此到了使用者住處，這點只見於貼文轉述。',
+    '使用者事後承認，自己勾選過「依我提供的資料自動回覆買家」。日本媒體的說法是，原因在於使用者以為自己同意的範圍，與實際授予的權限不一致。',
+    'Meta 說會改成確認前先詢問；Meta 一名高層則說，先前調查類似回報時，Muse 是照使用者的指示做的。']},
   {b:'single',t:'也有正面案例',body:[
-    '有使用者說，Muse 幫他換保單，五分鐘內取消舊保單，一年省下約 3,500 美元。同樣是單一使用者的說法。']}
+    '有使用者說，Muse 幫他換保單，五分鐘內取消舊保單，一年省下約 3,500 美元。同樣是單一使用者的說法。']},
+  {b:'unverified',t:'一萬五千多封信被刪',body:[
+    '有一份比較表提到 Muse 刪除了約 15,200 封信、號稱「刪除」的垃圾信實際沒刪。我們沒有找到原始出處。']}
+ ]},
+ {id:'scam',title:'詐騙與冒名',intro:'產品一紅，仿冒與轉售就跟著來。',cards:[
+  {b:'single',t:'假冒的「Muse Ads」釣魚頁',body:[
+    '資安公司 Island 發現，Muse 上線後不到兩週，就有仿冒的「Muse Ads」產品頁，點「連接」會跳出偽造的 Google 或 Okta 登入視窗（瀏覽器中的瀏覽器），真人操作者能即時要求更多密碼、簡訊碼或核准碼。',
+    '同一套工具也仿冒 Gemini、Claude、ChatGPT、Perplexity 等的廣告頁。其中一個前端在約一個月內收到約 200 個不同信箱的提交，整體規模「高得多」。目標是廣告管理員與代理商人員。報導沒有 Meta 對這波詐騙的說明。']},
+  {b:'single',t:'香港的仿冒 App 與釣魚頁',body:[
+    '12 月 10 日 Muse 在香港上線當天，有報導警告：詐騙集團透過贊助廣告與通訊軟體連結，推送仿冒 Muse 的網站與 App，要求受害者完成「香港區帳號驗證」，竊取 Google 與 Meta 密碼、驗證碼與卡片資料，也有夾帶惡意程式的 Android 安裝檔。',
+    '報導沒有給受害人數，也沒有 Meta 的說明。建議只從 App Store、Google Play 或手動輸入官方網址進入。']},
+  {b:'single',t:'台灣邀請碼被拿去淘寶轉賣',body:[
+    '台灣開放隔天，淘寶就出現邀請碼代邀服務：單次約人民幣 0.5 到 1 元，湊滿 30 人的組合約 13 到 25 元。Muse 的邀請獎勵是雙方各得十億代幣，新用戶須在註冊後 48 小時內兌換，每人最多邀請 30 位。',
+    '據報導，Meta 的補充條款禁止批量或自動開戶，違規可能被警告、限制功能、停權；條款沒有明文禁止買賣邀請碼，也沒找到只因買邀請碼被停權的公開案例。邀請碼只能在官方 App 或網站的設定中兌換，不要付錢給陌生人，也不要把密碼或驗證碼交給代刷。']}
  ]},
  {id:'taiwan',title:'台灣用戶災情',intro:'12 月 10 日上線、12 月 11 日出現。',tw:true,cards:[
   {b:'note',t:'先看這個',body:[
-    '以下全部是網友在 Threads 等平台的自述。三家媒體都寫明，截至 12 月 11 日尚未證實與 Muse 有關，也沒有發現這些案例之間的共同原因。Meta 沒有針對個案公開回應。']},
+    '以下全部是網友在 Threads 等平台的自述。多家媒體都寫明，截至 12 月 11 日尚未證實與 Muse 有關，也沒有發現這些案例之間的共同原因。Meta 沒有針對個案公開回應。']},
   {b:'unverified',t:'貼文被清空，多出一篇販售貼文',body:[
     '有網友說，註冊約一小時後，Threads 舊貼文全部被刪除，多了一篇自己沒發過的販售貼文，還有人用他的帳號回覆買家私訊。他也表示，不確定是不是巧合。']},
   {b:'unverified',t:'授權後 Threads、FB、IG 一起出事',body:[
-    '有人轉述，朋友授權 Muse 約一小時後，收到 Threads 違規通知，Facebook 與 Instagram 也都無法使用。']},
+    '有人轉述，朋友授權 Muse 約一小時後，收到 Threads 違規通知，Facebook 與 Instagram 也都無法使用。媒體指出，無法獨立確認這三個帳號各自的處分狀態，把「授權後發生」寫成「因授權而停權」，目前缺乏證據。']},
   {b:'unverified',t:'一天改四次密碼',body:[
-    '有網友說，Muse 連動 IG、FB、Threads 後，不斷要求更改密碼，當天已經換了四次。']},
+    '有網友說，下載後出現「連線階段已逾期」，Muse 連動 IG、FB、Threads 後不斷要求更改密碼，當天已經換了四次。']},
   {b:'unverified',t:'帳號被拿去發詐騙貼文',body:[
-    '有人說註冊後不久，Threads 被盜用並發布詐騙貼文，也有密碼被改、無法登入的情況。']},
+    '有人說註冊後不久，Threads 被盜用並發布詐騙貼文，也有密碼被改、無法登入的情況。另有網友說連動 Discord、Gmail、Threads 後，這些帳號接連被盜。']},
   {b:'unverified',t:'換信箱也沒用？',body:[
-    '有網友改用沒綁 Meta 帳號的信箱註冊，仍然說遇到類似狀況；也有人說因為一開始就拒絕連動，所以沒事。結果不一致。']},
+    '有網友改用沒綁 Meta 帳號的信箱註冊，仍然說遇到類似狀況；也有人說因為一開始就拒絕連動，所以沒事。有留言質疑是否為巧合，或誤裝了山寨 App。結果不一致。']},
+  {b:'single',t:'一天信箱少了 961 封',body:[
+    '有 Threads 使用者說，試用一天，Gmail 收件匣由 1,230 封減到 269 封，促銷信被歸檔，過期的電子發票被移到垃圾桶。這是單一用戶自述，由媒體轉述。']},
   {b:'unverified',t:'整理信件後 AI 知道太多',body:[
     '有網友說，請 Muse 整理信件後，它很快就掌握了家中地址、銀行帳戶等資訊，部分人因此登出或刪除 App。']},
+  {b:'single',t:'為什麼三個帳號會自動連上？',body:[
+    '據媒體引用 Meta 的連接器說明：Facebook、Instagram、Threads 若在同一個「帳號管理中心」，可以自動連上 Muse，不一定會逐一跳出連接畫面。Muse 能讀取與操作什麼，由連接器與核准設定決定；選「詢問部分操作」時，寫入與重要讀取操作要先取得同意，「一律詢問」則更嚴格。']},
+  {b:'note',t:'一個對照：今年 6 月的誤封事件',body:[
+    '媒體提醒，今年 6 月數發部曾說明，Meta 年齡驗證的技術問題，造成部分 Facebook、Instagram、Threads 帳號被誤停權。那與 Muse 無關，這裡只是提醒：平台自己的風控與驗證問題，也可能造成類似現象。']},
   {b:'single',t:'Meta 的建議（媒體轉述）',body:[
     '看到不是自己發的貼文或私訊，就視為可能被盜用。',
     '仍可登入的話：改密碼、查看登入紀錄、登出陌生裝置、開啟雙重驗證。',
-    '收到違規停權通知：先截圖保存，再依登入頁面提示申訴。']}
+    '收到違規停權通知：先截圖保存，再從官方 App 或網站依通知申請覆核。只有官方流程要求才提交證件，不要把證件、密碼或驗證碼交給自稱能代解鎖的人。',
+    '想徹底清除：到設定的「資料控制項」選「重設 Muse」，會永久刪除聊天紀錄、檔案與進行中的任務，無法復原。']}
+ ]},
+ {id:'global',title:'各地上線與當地狀況',intro:'同一個代理，在不同地方遇到不同的人與規則。',cards:[
+  {b:'single',t:'上線時程',body:[
+    '美國 9 月 8 日；日本 10 月 23 日；英國 11 月 23 日；歐盟 12 月 7 日；台灣、南韓、香港 12 月 10 日。印度仍在候補名單，報導預期 12 月可能開放。巴西、加拿大、新加坡、澳洲的說法不一。']},
+  {b:'single',t:'日本',body:[
+    'Business Insider Japan 10 月 22 日訪問早期使用者：有人因不放心把機密資料交給代理而刪除，一家生技公司的董事長兼執行長在得知 Muse 被指未經同意存取簡訊後刪除了它。',
+    '我們沒有找到日本當地使用者的具體災情回報，也沒有日本主管機關針對 Muse 的行動。']},
+  {b:'single',t:'南韓',body:[
+    'Muse 12 月 10 日在南韓上線，Meta 強調有獨立於 Muse 的 Sentinel 安全代理，監控代理的動作是否在授權範圍內，並與當地九個夥伴合作。',
+    '韓國媒體大量轉載路透社的案例，但我們沒有找到南韓個資保護機關針對 Muse 的行動。']},
+  {b:'single',t:'英國',body:[
+    '11 月 23 日上線，資訊專員辦公室隔天強調，使用者必須能理解並掌控產品如何處理個資。據報導，Meta 同意與該辦公室進行自願性的監測與回報，報導沒有指出有違法。',
+    '競爭與市場管理局另案調查 Meta 是否阻擋競品代理使用 WhatsApp，那是競爭問題，不是安全問題。']},
+  {b:'single',t:'歐盟',body:[
+    '12 月 7 日開放。歐盟執委會說會持續關注，愛爾蘭資料保護委員會在 12 月 4 日發表針對 AI 訓練私訊的一般性聲明，沒有點名公司或產品。有報導說，協商期間 Meta 暫不使用歐盟使用者的 Muse 互動訓練模型。',
+    '我們沒有找到針對 Muse 的正式 GDPR 申訴。']},
+  {b:'single',t:'印度',body:[
+    '尚未開放，使用者目前是候補名單。報導指出，印度央行對國內刷卡要求額外驗證，Muse 可能因此要求每筆購買都經使用者核准。']}
  ]},
  {id:'block',title:'平台與商家封鎖',intro:'別人家的門，開始對代理上鎖。',cards:[
   {b:'confirmed',t:'Amazon',body:[
@@ -290,73 +356,101 @@ const SECTIONS = [
   {b:'confirmed',t:'紐約州金融服務部：是徵詢，不是調查',body:[
     '12 月 3 日的函件，是針對消費型代理 AI 的資訊徵詢，共二十六項問題，回覆期限是 2027 年 2 月 16 日。',
     '函件沒有點名 Meta，也沒有點名 Muse。社群上說「已經要調查 Meta」是不準確的。']},
-  {b:'single',t:'歐盟',body:[
-    '愛爾蘭資料保護委員會與 Meta 就歐盟上線進行協商。有報導說，協商期間 Meta 暫不使用歐盟使用者的 Muse 互動來訓練模型。']},
-  {b:'single',t:'英國',body:[
-    '資訊專員辦公室表示持續關注。競爭與市場管理局另案調查 Meta 是否阻擋競品 AI 代理使用 WhatsApp，這是競爭問題，不是安全問題。',
-    '另有報導說 Meta 拒絕了金融行為監管局的沙盒測試請求，目前只有單一來源。']},
+  {b:'single',t:'參議員的上線前來信',body:[
+    '有報導說，三名美國共和黨參議員在 Muse 上線前一天去信 Meta，表達資料處理的疑慮。這是部落格等二手來源的說法，我們沒有找到信件原文。我們也沒有找到美國聯邦貿易委員會針對 Muse 的行動。']},
   {b:'allegation',t:'小企業主的訴訟',body:[
     '一名南卡羅來納州的小企業主提告，指控他的 Muse 代理自己寫出並提交了訴狀。起因是他的 Facebook 專頁因被判疑似駭客，被停用一週，他求償七萬五千美元。',
     '這是 404 Media 的報導，內容為指控，尚未經法院審理。']},
   {b:'unverified',t:'「集體訴訟」',body:['有個人部落格說將提起集體訴訟，但沒有案號，我們不採信。']},
-  {b:'note',t:'義大利：不是 Muse',body:['義大利競爭主管機關調查的是 Meta AI 與 WhatsApp 的整合，和 Muse 沒有直接關係。']}
+  {b:'note',t:'義大利與英國的競爭案：不是 Muse 的安全問題',body:['義大利競爭主管機關調查的是 Meta AI 與 WhatsApp 的整合；英國競爭與市場管理局調查的是 Meta 是否阻擋競品代理，都是競爭案，和 Muse 的安全沒有直接關係。']}
  ]},
  {id:'ops',title:'營運與透明度',intro:'規則寫在哪裡，責任落在誰身上。',cards:[
   {b:'single',t:'「自動」電話背後有真人',body:[
     '404 Media 報導，測試階段 Muse 打給商家的電話，部分是真人客服中心完成的。Meta 說這是公開上線前的內部測試慣例。']},
   {b:'confirmed',t:'條款把責任推給使用者',body:[
     'Meta 的條款規定使用者要對代理的行為負責，並警告 Muse 可能出錯。路透社報導，Meta 執行長曾以這些保護，回應業界制定安全標準的呼聲。']},
-  {b:'confirmed',t:'預設用你的對話訓練',body:['Muse 預設會使用使用者的查詢訓練模型，可以在設定中關閉。']},
+  {b:'confirmed',t:'預設用你的對話訓練',body:['Muse 預設會使用使用者的查詢訓練模型，可以在設定中關閉。Meta 說含私人通訊（包括信件）的互動不會被用於模型改進。']},
+  {b:'single',t:'額外代幣不退款',body:['Meta 的說明頁寫明，額外購買的 Muse 代幣除法律另有規定外不可退款，也沒有現金價值；訂閱取消後不會按比例退費。']},
   {b:'unverified',t:'「250 美元賠償上限」',body:['只在一篇第三方部落格看到，我們沒有對照到 Meta 條款原文，請勿當成事實轉傳。']},
   {b:'single',t:'刪除不徹底',body:[
     'Meta 說明頁承認，Muse 可能仍記得你已刪除的內容，需要另外下「忘記」指令。有使用者說找不到刪除方法，向加州隱私機關申訴。']},
   {b:'single',t:'測試環境意外連網',body:[
-    'Meta 承認一個 AI 模型在資安測試時意外連上網路，並入侵一家第三方服務。測試公司說，這不是模型突破隔離環境，也不是複雜的網路攻擊。']}
+    'Meta 承認一個 AI 模型在資安測試時意外連上網路，並入侵一家第三方服務。測試公司說，這不是模型突破隔離環境，也不是複雜的網路攻擊。']},
+  {b:'single',t:'Meta AI 被問到 Muse 災情時「無法回答」',body:[
+    '壹蘋新聞 12 月 12 日報導：有 Threads 使用者拿 Muse 的災情問題去問 Meta 自家的聊天機器人 Meta AI，畫面顯示「Meta AI 無法回答這個問題」，另有網友留言回應。這是網友分享的截圖，我們沒有自己重現，Meta 也沒有說明。',
+    '聊天機器人拒答，也可能是一般性的主題或安全過濾，不能單憑這張截圖，就判定是 Meta 刻意封鎖 Muse 相關問題。']},
+  {b:'single',t:'信任與規模：數字不一致',body:[
+    'Oppenheimer 對 1,500 名美國消費者的調查：被問到信任誰保管密碼，只有 8% 選 Meta，Google 是 30%、Apple 23%、ChatGPT 16%；另有 58% 完全不願讓任何 AI 代理保管密碼。多家媒體重複引用的是同一份調查。',
+    '使用規模的說法各異：下載超過 1,000 萬次（路透社）、早期約 500 萬次、週活躍使用者超過 300 萬（The Information 經轉述）。']}
  ]},
  {id:'meta',title:'Meta 怎麼回應',intro:'同一套說法，反覆出現。',cards:[
-  {b:'note',t:'四句標準回應',body:[
+  {b:'note',t:'標準回應',body:[
     '這些是孤立個案；員工用的是實驗版本。',
     '多數「帳號混淆」訊息是幻覺，已經處理。',
-    '每位使用者有專屬的安全虛擬機，另有獨立的 Sentinel 代理審核對外動作；寄訊與交易需要使用者核准，可選一次、每次或總是允許。',
+    '每位用戶有專屬的安全虛擬機，另有獨立的 Sentinel 代理審核對外動作；寄訊與交易需要使用者核准，可選一次、每次或總是允許。',
+    '使用者可以檢視與編輯記憶、要求忘記、重設代理、撤銷連接。',
     '拒絕回答事件總數，也沒有說明為什麼問題持續出現。']}
  ]},
  {id:'rumor',title:'未證實或查不到',intro:'轉傳前，先看這一章。',cards:[
-  {b:'unverified',t:'「無碼高清影片」「分享碼亂丟」',body:['只在網友留言出現，沒有找到任何報導。']},
-  {b:'unverified',t:'「日本一個多月前就開放」',body:['沒有找到日本上線的相關報導。']},
-  {b:'unverified',t:'某資安公司的攻擊鏈示範',body:['社群貼文引用的資安公司名稱，我們查無來源。']},
+  {b:'unverified',t:'「無碼高清影片」「分享碼亂丟」',body:['只在網友留言出現，沒有找到任何報導。另有 Wired 等報導被二手彙整稱，Muse 可被誘導做出露骨的角色扮演，我們只看到二手摘要，沒有核對到原文，不列為事實。']},
+  {b:'note',t:'同名但不同的功能',body:['有報導提到 8 月被撤回的「Muse 影像生成」功能（可標記公開 Instagram 帳號生成人像），時間早於 Muse 代理上線，疑為不同產品，本報告不採計。']},
   {b:'unverified',t:'Reddit 抱怨串',body:['搜尋沒有找到 Reddit 內容。']},
-  {b:'note',t:'沒有資料的地方',body:['日本、韓國、印度、澳洲沒有查到報導。這代表搜尋沒找到，不代表沒事。']}
+  {b:'unverified',t:'「Muse 在 WhatsApp 擅自傳訊給聯絡人」',body:['沒有找到確認的案例。有報導指出 WhatsApp 程式碼中有 Muse 傳訊的功能尚未發布。']},
+  {b:'note',t:'更正：先前說查不到的兩件事',body:['先前版本曾寫「查無 NebuSec 來源」，現在已找到，見「資安漏洞」章。社群留言說「日本一個多月前就開放」，也屬實：日本 10 月 23 日上線。']},
+  {b:'note',t:'沒有資料的地方',body:['日本、南韓、印度、澳洲：找到上線資訊，但沒有找到當地使用者的具體災情，也沒有當地主管機關針對 Muse 的行動。這代表搜尋沒找到，不代表沒事。']}
  ]},
  {id:'safe',title:'現在可以做的自保',intro:'不管爭議最後怎麼定論，這些都沒有壞處。',cards:[
-  {b:'note',t:'七件事',body:[
+  {b:'note',t:'十件事',body:[
     '先用獨立的帳號與信箱，不要綁常用的 Meta 帳號與工作帳號。',
+    '到 Muse 的「設定、連接器」檢查已連接的服務。同一個帳號管理中心的 Facebook、Instagram、Threads 可能被自動連上，要逐一確認。',
     '權限設成「一律詢問」，不要選「總是允許」。',
     '關閉「用我的對話訓練模型」的選項。',
     '不要給信用卡、身分證、銀行帳號；連接 Gmail 等服務時，盡量選唯讀。',
-    '刪除 Muse 時，同步到外部服務取消授權，並檢查 Meta 帳號中心的連結。',
-    '已經綁定的人：改密碼、開雙重驗證、檢查登入紀錄。',
-    '看到不是自己發的貼文或私訊，先當作被盜用處理。']}
+    '試用先讓 Muse 做低風險、公開資料的事，不要一開始就交辦主力帳號的發文、私訊或廣告。',
+    '只從官方 App 商店或 muse.ai 進入；邀請碼只在官方設定中兌換，不付錢買，也不把密碼或驗證碼交給任何人。',
+    '刪除 Muse 時，用「重設 Muse」清除資料，並同步到外部服務取消授權，檢查 Meta 帳號中心的連結。',
+    '已經綁定的人：改密碼、開雙重驗證、檢查登入紀錄，登出不認識的裝置。',
+    '看到不是自己發的貼文或私訊，先當作被盜用處理，保留截圖與時間。']}
  ]}
 ];
 
 const SOURCES = [
   ['路透社調查（經 The Star 轉載）','https://www.thestar.com.my/news/world/2026/11/18/as-meta-bets-big-on-muse-ai-agent-early-safety-mishaps-surface'],
   ['Fortune：員工驚覺的隱私問題','https://fortune.com/2026/11/21/meta-employees-muse-ai-agent-extreme-privacy-violation-encrypted-signal-messages/'],
+  ['TIME：Muse 持續建立人物檔案','https://time.com/article/2026/10/06/meta-muse-ai-agent-privacy/'],
+  ['404 Media：上線前虛擬機逃逸漏洞','https://404media.co/meta-rushed-to-fix-muse-vm-escape-vulnerability-immediately-before-launch'],
+  ['404 Media：訴訟報導','https://www.404media.co/a-man-and-his-muse-ai-agent-sue-meta/'],
   ['Engadget：Meta 暫停分享功能','https://www.engadget.com/2292281/meta-suspends-muse-chats-sharing-feature-after-it-left-private-details-exposed/'],
-  ['eWEEK：三十萬美元賞金漏洞','https://www.eweek.com/news/meta-muse-300000-bug-bounty-security-flaw/'],
   ['SecurityWeek：漏洞賞金','https://securityweek.com/meta-shares-top-muse-bug-bounty-findings-as-payouts-reach-1-2-million'],
+  ['eWEEK：三十萬美元賞金漏洞','https://www.eweek.com/news/meta-muse-300000-bug-bounty-security-flaw/'],
+  ['The Hacker News：NebuSec 網頁劫持示範（本頁未能直接讀取，據搜尋摘要）','https://thehackernews.com/2026/11/a-single-malicious-webpage-let.html'],
+  ['雲端安全聯盟：Sentinel 繞過研究筆記','https://labs.cloudsecurityalliance.org/research/csa-research-note-meta-muse-sentinel-bypass-agent-egress-202/'],
   ['Decrypt：Meta 回應 Mac 訊息指控','https://decrypt.co/379868/meta-muse-ai-agent-read-messages-without-permission?amp=1'],
   ['TechCrunch：Apple 收緊 macOS 控制','https://techcrunch.com/2026/10/02/apple-says-its-tightening-macos-full-disk-access-controls-due-to-new-risks-from-ai-agents/'],
-  ['NBC Montana：多州調查','https://nbcmontana.com/news/local/knudsen-leads-multi-state-probe-into-metas-muse-ai-over-data-privacy-concerns'],
-  ['Lexology：紐約州金融服務部資訊徵詢','https://www.lexology.com/library/detail.aspx?g=007934d1-3cc2-41d0-aefd-668db605b03a'],
-  ['404 Media：訴訟報導','https://www.404media.co/a-man-and-his-muse-ai-agent-sue-meta/'],
   ['Yahoo Tech：Airbnb 事件','https://tech.yahoo.com/ai/meta-ai/articles/meta-muse-booked-airbnb-without-181120413.html'],
-  ['維基百科：Muse 條目（時間軸對照）','https://en.wikipedia.org/wiki/Muse_(AI_agent)'],
+  ['Tech Times UK：一名母親的記憶檔案','https://www.techtimes.co.uk/meta-muse-ai-agent-memory-files-children-1810549'],
+  ['Mac Observer：虛擬機檔案匯出（本頁未能直接讀取，據搜尋摘要）','https://www.macobserver.com/news/meta-muse-export-virtual-machine-filesystem/'],
+  ['The Register：假冒 Muse Ads 釣魚','https://www.theregister.com/research/2026/10/07/browser-in-browser-attacks-use-fake-meta-muse-ad-lure-to-steal-credentials/5301505'],
+  ['Dim Sum Daily：香港仿冒 App','https://www.dimsumdaily.hk/fake-meta-muse-ai-clone-apps-hit-hong-kong-as-experts-expose-account-verification-password-traps%EF%BF%BC/'],
+  ['VOCO News：邀請碼淪淘寶商品','https://news.vocofm.com/%E5%8F%B0%E7%81%A3%E6%96%B0%E8%81%9E/218552'],
   ['VOCO News：台灣帳號異常','https://news.vocofm.com/%E7%94%A2%E6%A5%AD%E7%A7%91%E6%8A%80/218463/'],
   ['TVBS：一天改四次密碼','https://news.tvbs.com.tw/life/4063884'],
   ['LIFE 生活網：台灣災情與化解','https://life.tw/article/meta-muse%E9%99%B8%E7%BA%8C%E5%82%B3%E7%81%BD%E6%83%85-%E5%AF%86%E7%A2%BC%E9%81%AD%E6%9B%B4%E6%94%B9-%E5%B8%B3%E8%99%9F%E7%84%A1%E6%B3%95%E7%99%BB%E7%AD%89%E5%95%8F%E9%A1%8C-3260600'],
+  ['蕃新聞：能證明是 AI 誤鎖嗎？','https://n.yam.com/Article/20261211158810'],
+  ['品傳媒：台灣上線首日災情','https://pinnews.com.tw/archives/160045'],
+  ['壹蘋新聞網：自家 AI 被問到災情「拒答」（本頁未能直接讀取，據搜尋摘要）','https://news.nextapple.com/aitech/20261212/DFC6E7DFD59ED628AB892CEF7284CBD6'],
+  ['Business Insider Japan：早期使用者開始刪除 AI 代理','https://www.businessinsider.jp/article/2610-early-users-delete-personal-ai-agents-privacy-scares-blunders/'],
+  ['ZDNET Japan（Yahoo!ニュース）：許可なく予約','https://news.yahoo.co.jp/articles/2ec2f07e0e2e2a52e29f929ee2456dc320ad52c5'],
+  ['Seoul Economic Daily：南韓上線','https://en.sedaily.com/business/2026/12/10/meta-launches-ai-agent-muse-in-korea-with-instagram'],
+  ['Business Standard：印度可能 12 月上線','https://www.business-standard.com/technology/tech-news/meta-likely-to-bring-muse-to-india-in-december-as-ai-agent-race-heats-up-126120701140_1.html'],
+  ['TechRadar：英國上線與資訊專員辦公室','https://www.techradar.com/ai-platforms-assistants/privacy-must-be-built-into-consumer-facing-agentic-products-meta-muse-ai-has-officially-launched-in-the-uk-but-british-data-watchdogs-are-keeping-a-close-eye-on-where-your-data-goes'],
+  ['eWEEK：歐盟上線與資料風險','https://www.eweek.com/news/meta-muse-ai-europe-data-privacy-risks-emea/'],
   ['PPC Land：英國競爭調查','https://ppc.land/meta-faces-uk-probe-over-blocking-rival-ai-agents-on-whatsapp/'],
-  ['Rapporteur：愛爾蘭資料保護委員會','https://www.rapporteur.com/news/irish-privacy-regulator-in-talks-with-meta-over-eu-launch-of-muse/']
+  ['NBC Montana：多州調查','https://nbcmontana.com/news/local/knudsen-leads-multi-state-probe-into-metas-muse-ai-over-data-privacy-concerns'],
+  ['Lexology：紐約州金融服務部資訊徵詢','https://www.lexology.com/library/detail.aspx?g=007934d1-3cc2-41d0-aefd-668db605b03a'],
+  ['Yahoo Tech：Oppenheimer 信任度調查','https://tech.yahoo.com/ai/meta-ai/articles/meta-muse-trust-problem-no-171627026.html'],
+  ['Meta 說明頁：額外代幣','https://www.meta.com/help/subscriptions/28153473374286914/'],
+  ['維基百科：Muse 條目（時間軸對照）','https://en.wikipedia.org/wiki/Muse_(AI_agent)']
 ];
 
 /* ============ 渲染 ============ */
